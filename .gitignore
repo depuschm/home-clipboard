@@ -1,0 +1,8 @@
+# Your messages, files, PIN and certificate keys: never commit these.
+home-clipboard-data/
+
+# Build output
+/home-clipboard
+/home-clipboard-*
+*.exe
+dist/

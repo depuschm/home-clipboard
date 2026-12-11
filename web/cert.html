@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove the security warning · Home Clipboard</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<main class="doc">
+  <a href="/" class="small">← Back to Home Clipboard</a>
+  <h1>Remove the security warning</h1>
+  <p>Your browser warns about Home Clipboard because its certificate was made by Home Clipboard itself, not by a company on the internet. The connection is still encrypted.</p>
+  <p>To stop the warning on a device, install Home Clipboard's certificate on it once. The certificate only works for addresses inside home networks, so it can't be used to impersonate real websites.</p>
+  <p><a class="btn primary" href="/cert/home-clipboard.crt">Download the certificate</a></p>
+  <p class="muted small">Then follow the steps for the device below. If Home Clipboard's data folder is ever deleted, it makes a new certificate and you'll need to do this again.</p>
+
+  <details class="card">
+    <summary>iPhone or iPad</summary>
+    <ol>
+      <li>Open this page in <strong>Safari</strong> and tap <strong>Download the certificate</strong>, then <strong>Allow</strong>.</li>
+      <li>Open <strong>Settings</strong>. Tap <strong>Profile Downloaded</strong> near the top, then <strong>Install</strong> (three times), and enter your passcode.</li>
+      <li>Go to <strong>Settings › General › About › Certificate Trust Settings</strong> and switch on <strong>Home Clipboard CA</strong>.</li>
+      <li>Close Safari's tab for Home Clipboard and open it again.</li>
+    </ol>
+  </details>
+
+  <details class="card">
+    <summary>Android</summary>
+    <ol>
+      <li>Tap <strong>Download the certificate</strong>.</li>
+      <li>Open <strong>Settings</strong> and search for <strong>CA certificate</strong>. (Usually under Security › More security settings › Encryption &amp; credentials › Install a certificate.)</li>
+      <li>Choose <strong>CA certificate</strong>, tap <strong>Install anyway</strong>, and pick <strong>home-clipboard-ca.crt</strong> from Downloads.</li>
+      <li>Restart Chrome.</li>
+    </ol>
+  </details>
+
+  <details class="card">
+    <summary>Windows</summary>
+    <ol>
+      <li>Click <strong>Download the certificate</strong> and open the downloaded file.</li>
+      <li>Click <strong>Install Certificate…</strong>, choose <strong>Current User</strong>, then <strong>Next</strong>.</li>
+      <li>Choose <strong>Place all certificates in the following store</strong>, click <strong>Browse…</strong> and pick <strong>Trusted Root Certification Authorities</strong>.</li>
+      <li>Click <strong>Next</strong>, <strong>Finish</strong>, then <strong>Yes</strong> on the security question.</li>
+      <li>Restart your browser. (Chrome and Edge use this; for Firefox see below.)</li>
+    </ol>
+  </details>
+
+  <details class="card">
+    <summary>Mac</summary>
+    <ol>
+      <li>Click <strong>Download the certificate</strong> and double-click the downloaded file. Keychain Access opens; add it to the <strong>login</strong> keychain.</li>
+      <li>In Keychain Access, double-click <strong>Home Clipboard CA</strong>, open <strong>Trust</strong>, and set <strong>When using this certificate</strong> to <strong>Always Trust</strong>.</li>
+      <li>Close the window and enter your Mac password. Restart your browser.</li>
+    </ol>
+  </details>
+
+  <details class="card">
+    <summary>Firefox (any computer)</summary>
+    <ol>
+      <li>Download the certificate.</li>
+      <li>Open Firefox <strong>Settings › Privacy &amp; Security</strong>, scroll to <strong>Certificates</strong> and click <strong>View Certificates…</strong></li>
+      <li>On the <strong>Authorities</strong> tab click <strong>Import…</strong>, pick the file, tick <strong>Trust this CA to identify websites</strong>, and click <strong>OK</strong>.</li>
+    </ol>
+  </details>
+</main>
+</body>
+</html>

@@ -1,39 +1,128 @@
 # Home Clipboard
 
-A private place to pass text and files between your own devices (desktop and phone) at home.
+A private place to pass text and files between your own devices, such as a desktop and a phone, at home.
 It runs on a computer in your house and is reachable **only from your home network**. It never contacts the internet.
 
-> Status: **mockup stage.** The clickable mockup (desktop + phone screens) lives here:
-> https://claude.ai/artifact/AzCyt1VbiKaPgLJLg4jSaR
+<p>
+  <img src="docs/desktop.png" alt="Home Clipboard on a desktop" width="640">
+  <img src="docs/phone.png" alt="Home Clipboard on a phone" width="200">
+</p>
 
 ## What it does
 
-- Send a text message from one device and it shows up on all the others.
-- Share files by attaching, dragging and dropping, or pasting a screenshot (Ctrl+V).
-- Every item has a **Copy** button, so you don't need to download it:
+- Send a message from one device and it shows up on the others instantly, with no refreshing.
+- Share files by attaching them, dragging them onto the page, or pressing Ctrl+V on a screenshot.
+- **Paste & send** shares whatever you just copied on that device, text or picture, in one tap.
+- Every item has a **Copy** button, so you don't have to download it:
+
   | Item | What Copy does |
   | --- | --- |
   | Text, links, code | copies the text |
   | Images | copies the picture itself |
   | Text files (.txt, .md, .json, …) | copies the file's contents |
   | PDFs, zips, videos, other files | copies a home-network link to the file (browsers can't put these on the clipboard) |
-- Every item still has a **Download** button.
-- Filters (All / Text / Images / Files), search, delete, and optional auto-delete after a set time.
-- A QR code so a phone can open the page without typing an address.
+
+- Every item also has **Download** (and **Open** where the browser can show it).
+- Filters, search, delete, automatic clean-up after 24 hours / 7 days / 30 days, or never.
+- A QR code to open the page on your phone, and a list of signed-in devices you can sign out.
+
+## Get started
+
+1. **Download** the program for the computer that will run it (ideally one that's always on) from the
+   [Releases](../../releases) page:
+
+   | Computer | File |
+   | --- | --- |
+   | Windows | `home-clipboard-windows-x64.exe` |
+   | Mac with Apple chip (M1 and later) | `home-clipboard-mac-apple-silicon` |
+   | Mac with Intel chip | `home-clipboard-mac-intel` |
+   | Raspberry Pi 4/5 (64-bit OS), Linux arm64 | `home-clipboard-linux-arm64` |
+   | Older Raspberry Pi (32-bit OS) | `home-clipboard-linux-armv7` |
+   | Linux PC or NAS | `home-clipboard-linux-x64` |
+
+2. **Run it.**
+   - *Windows:* double-click it. If Windows SmartScreen appears, choose *More info › Run anyway*.
+     When the firewall asks, allow it on **private networks**.
+   - *Mac:* in Terminal, run `chmod +x home-clipboard-mac-*` and then `./home-clipboard-mac-apple-silicon`.
+     If macOS blocks it, go to *System Settings › Privacy & Security* and click *Open Anyway*.
+   - *Linux / Raspberry Pi:* `chmod +x home-clipboard-linux-*` then `./home-clipboard-linux-arm64`.
+
+   The window shows the address to open (like `https://192.168.1.20:8443`) and your **PIN**.
+   It keeps everything in a `home-clipboard-data` folder next to where you started it.
+
+3. **Open the address** on each device. The first time, the browser warns that the connection isn't private.
+   That's expected: Home Clipboard made its own certificate. Choose *Advanced › Continue* (wording varies).
+   Name the device, type the PIN, and you're in. Each device stays signed in.
+
+4. **Optional: remove the warning for good.** Open `/cert` on a device (there's a link on the sign-in page and
+   under Settings › Security) and follow the steps for that device.
+
+On a phone, open the page in the browser and use *Add to Home Screen* so it opens like an app.
+
+## Tips
+
+- **Keep the address from changing:** in your router's settings, give the computer a fixed IP
+  (often called *DHCP reservation* or *static lease*). Otherwise the address can change after a restart.
+- **Forgot the PIN?** Stop the program and start it again with `-reset-pin`. It prints a new one.
+- **Back up or move it:** copy the `home-clipboard-data` folder. It holds messages, files, settings and the certificate.
+- **Don't** set up port forwarding for it on your router. It refuses outside connections anyway.
+
+### Options
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `-port 8443` | 8443 | Port to listen on |
+| `-data <folder>` | `home-clipboard-data` | Where messages, files and settings are kept |
+| `-max-upload 4096` | 4096 | Largest upload, in MB |
+| `-reset-pin` | | Set a new random PIN and print it |
+
+### Start it automatically
+
+- *Windows:* press Win+R, type `shell:startup`, and put a shortcut to the `.exe` in that folder.
+- *Mac:* *System Settings › General › Login Items*, add the program.
+- *Linux / Raspberry Pi* (systemd): save this as `/etc/systemd/system/home-clipboard.service`, adjusting
+  the user and paths, then run `sudo systemctl enable --now home-clipboard`. Read the PIN with
+  `journalctl -u home-clipboard`.
+
+  ```ini
+  [Unit]
+  Description=Home Clipboard
+  After=network-online.target
+  Wants=network-online.target
+
+  [Service]
+  User=pi
+  WorkingDirectory=/home/pi/home-clipboard
+  ExecStart=/home/pi/home-clipboard/home-clipboard-linux-arm64
+  Restart=on-failure
+
+  [Install]
+  WantedBy=multi-user.target
+  ```
 
 ## How it stays private
 
-- The server only accepts connections from private home-network addresses
-  (`192.168.x.x`, `10.x.x.x`, `172.16–31.x.x`, and the IPv6 local ranges). Everything else is refused.
-- The page loads nothing from the internet: all scripts, styles and icons ship with the app, and it uses
-  your system's fonts. A strict Content-Security-Policy makes the browser block any outside request too.
-- Messages and files are stored on the server's own disk, in one folder you choose.
-- Don't set up port forwarding for it on your router.
+- **Home network only.** The server answers only devices with home-network addresses (`192.168.x.x`, `10.x.x.x`,
+  `172.16–31.x.x`, and the local IPv6 ranges) and refuses everything else. It also refuses requests made under
+  unknown domain names, which blocks "DNS rebinding" tricks by websites.
+- **Nothing from the internet.** Scripts, styles, icons and the QR code all ship inside the program, and the page
+  uses your system's fonts. A strict Content-Security-Policy tells the browser to block any outside connection.
+- **Encrypted.** Everything travels over HTTPS, so other devices on your Wi-Fi can't read it.
+  The certificate authority Home Clipboard creates is limited to home-network addresses,
+  so even if its key leaked it couldn't be used to impersonate real websites.
+- **PIN.** New devices need the PIN. After 5 wrong tries, each further try waits longer (up to an hour).
+  PINs are stored hashed, and sign-in cookies are HTTP-only.
+- **Shared files can't run as the app.** Files open in a browser sandbox, so an uploaded web page can't act as you.
+- Your data lives only in the `home-clipboard-data` folder, which is never committed to this repository.
 
-## Open decisions (before building)
+## Build from source
 
-1. **Which computer will run it?** (Windows PC, Mac, Linux, Raspberry Pi, NAS with Docker.)
-2. **HTTPS or plain HTTP?** Browsers only allow the Copy-image button and the phone share sheet on
-   HTTPS pages. Copying text works on plain HTTP too. HTTPS on a home network means a self-signed
-   certificate, so each device shows a one-time warning.
-3. **Passcode?** An optional PIN would keep guests on your Wi-Fi out.
+You need [Go](https://go.dev/dl/) 1.24 or newer. The build downloads one small library (a QR code generator);
+the finished program needs no internet.
+
+```sh
+go build -o home-clipboard .
+go test ./...
+```
+
+Pushing a tag such as `v0.1.0` builds every platform and publishes a release (see `.github/workflows/release.yml`).
