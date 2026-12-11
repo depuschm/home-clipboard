@@ -1,0 +1,8 @@
+{
+  "name": "home-clipboard-demo",
+  "private": true,
+  "description": "Records docs/demo.gif from the real app. Not part of the app itself.",
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

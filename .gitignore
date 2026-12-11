@@ -6,3 +6,6 @@ home-clipboard-data/
 /home-clipboard-*
 *.exe
 dist/
+
+# Only for making the demo GIF (tools/demo)
+tools/demo/node_modules/

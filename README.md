@@ -130,3 +130,6 @@ go test ./...
 ```
 
 Pushing a tag such as `v0.1.0` builds every platform and publishes a release (see `.github/workflows/release.yml`).
+
+After changing how the app looks, remake the demo GIF at the top with `tools/demo/make-demo.sh`
+(see [tools/demo](tools/demo/README.md)).
