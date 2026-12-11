@@ -115,19 +115,6 @@ On a phone, open the page in the browser and use *Add to Home Screen* so it open
 - **Shared files can't run as the app.** Files open in a browser sandbox, so an uploaded web page can't act as you.
 - Your data lives only in the `home-clipboard-data` folder, which is never committed to this repository.
 
-## Design
-
-The app was built from this mockup. It was made before HTTPS was chosen, so it still shows an `http://` link,
-and a few details changed in the real app (see the screenshots at the top).
-
-<p align="center">
-  <img src="docs/mockup/desktop.png" alt="Mockup: desktop" width="640">
-  <img src="docs/mockup/phone.png" alt="Mockup: phone" width="200">
-</p>
-
-The editable mockup is a [Claude design canvas](https://claude.ai/artifact/AzCyt1VbiKaPgLJLg4jSaR)
-(private: only its owner can open it).
-
 ## Build from source
 
 You need [Go](https://go.dev/dl/) 1.24 or newer. The build downloads one small library (a QR code generator);
