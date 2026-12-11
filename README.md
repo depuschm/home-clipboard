@@ -3,9 +3,8 @@
 A private place to pass text and files between your own devices, such as a desktop and a phone, at home.
 It runs on a computer in your house and is reachable **only from your home network**. It never contacts the internet.
 
-<p>
-  <img src="docs/desktop.png" alt="Home Clipboard on a desktop" width="640">
-  <img src="docs/phone.png" alt="Home Clipboard on a phone" width="200">
+<p align="center">
+  <img src="docs/demo.gif" alt="A message typed on the phone appears on the desktop, which copies it. A picture dropped on the desktop appears on the phone, which copies it." width="100%">
 </p>
 
 ## What it does
@@ -25,6 +24,11 @@ It runs on a computer in your house and is reachable **only from your home netwo
 - Every item also has **Download** (and **Open** where the browser can show it).
 - Filters, search, delete, automatic clean-up after 24 hours / 7 days / 30 days, or never.
 - A QR code to open the page on your phone, and a list of signed-in devices you can sign out.
+
+<p>
+  <img src="docs/desktop.png" alt="Home Clipboard on a desktop" width="640">
+  <img src="docs/phone.png" alt="Home Clipboard on a phone" width="200">
+</p>
 
 ## Get started
 
