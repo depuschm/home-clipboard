@@ -17,9 +17,28 @@
   --radius: 14px;
   color-scheme: light;
 }
-/* follows the visitor's light or dark setting; same colours as the app's dark mode */
+/* Dark: the same colours as the app's dark mode. Used when the visitor picks Dark,
+   or when the switch is on Auto and the device is set to dark. Keep both copies the same. */
+:root[data-theme="dark"] {
+  --bg: #0E1014;
+  --alt: #14171D;
+  --demo: #14171D;
+  --line: #262B35;
+  --ink: #E7E9EE;
+  --muted: #9BA3B2;
+  --accent: #3D68F0;
+  --accent-hover: #3157D6;
+  --link: #8EA8FF;
+  --accent-soft: #1B2440;
+  --ok-bg: #143323;
+  --ok-ink: #86D9A9;
+  --card: #171A21;
+  --edge: #363C49;
+  --nav: rgba(14, 16, 20, 0.88);
+  color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0E1014;
     --alt: #14171D;
     --demo: #14171D;
@@ -64,6 +83,17 @@ code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; bac
 .nav nav { display: flex; align-items: center; gap: 22px; }
 .nav nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
 .nav nav a:hover { color: var(--ink); }
+.nav-end { display: flex; align-items: center; gap: 16px; }
+.theme-switch { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; }
+.theme-switch[hidden] { display: none; }
+.theme-switch button {
+  width: 30px; height: 28px; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--muted);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.theme-switch button:hover { color: var(--ink); }
+.theme-switch button[aria-pressed="true"] { background: var(--line); color: var(--ink); }
+.theme-switch button:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+.theme-switch .ic { width: 16px; height: 16px; }
 .nav .gh { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
 
 /* buttons */
@@ -167,6 +197,9 @@ details p { color: var(--muted); padding: 0 0 16px; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 18px; }
+  .nav .gh span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nav .gh { padding: 7px; }
+  .nav-end { gap: 10px; }
   .badge .wide { display: none; }
   .hero { padding-top: 40px; background: linear-gradient(var(--bg) 0, var(--bg) 70%, var(--demo) 70%); }
   .demo { padding: 0 12px; margin-top: 32px; }
@@ -177,4 +210,15 @@ details p { color: var(--muted); padding: 0 0 16px; }
   td:first-child { width: auto; }
   th, td { padding: 10px 12px; }
   .footer .muted { margin-left: 0; }
+}
+@media (max-width: 400px) {
+  .nav-inner { gap: 10px; }
+  .nav-end { gap: 6px; }
+  .nav .brand { font-size: 16px; gap: 8px; }
+  .nav .brand .logo { width: 28px; height: 28px; border-radius: 8px; }
+  .theme-switch button { width: 26px; }
+}
+/* the narrowest phones: GitHub is still linked right below, under the title */
+@media (max-width: 350px) {
+  .nav .gh { display: none; }
 }

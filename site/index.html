@@ -37,11 +37,15 @@
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
   <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8 8a5 5 0 0 0-1 0 4 4 0 0 0 0 9h10M19.5 15.5A3.5 3.5 0 0 0 17 9h-.5a6 6 0 0 0-6-4"/></symbol>
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.1A8.5 8.5 0 1 1 9.9 3.5a6.8 6.8 0 0 0 10.6 10.6z"/></symbol>
 </svg>
 
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="#top"><span class="logo"><svg class="ic"><use href="#i-clip"/></svg></span>Home Clipboard</a>
+    <div class="nav-end">
     <nav aria-label="Sections">
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
@@ -49,6 +53,12 @@
       <a href="#download">Download</a>
       <a class="gh" href="https://github.com/depuschm/home-clipboard"><svg class="ic"><use href="#i-github"/></svg><span>GitHub</span></a>
     </nav>
+    <div class="theme-switch" role="group" aria-label="Light or dark" hidden>
+      <button type="button" data-theme-choice="auto" aria-pressed="true" aria-label="Auto" title="Auto: same as this device"><svg class="ic"><use href="#i-auto"/></svg></button>
+      <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="ic"><use href="#i-sun"/></svg></button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="ic"><use href="#i-moon"/></svg></button>
+    </div>
+    </div>
   </div>
 </header>
 

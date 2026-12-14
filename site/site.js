@@ -26,3 +26,22 @@
   const group = os && document.querySelector(`[data-os="${os}"]`);
   if (group) group.classList.add('yours');
 })();
+
+// Light / dark switch. It starts on Auto (this device's setting) on every visit and saves nothing.
+(() => {
+  const root = document.documentElement;
+  const group = document.querySelector('.theme-switch');
+  const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
+  const deviceColours = metas.map((m) => m.content);
+  const pick = (choice) => {
+    if (choice === 'auto') delete root.dataset.theme;
+    else root.dataset.theme = choice;
+    metas.forEach((m, i) => { m.content = choice === 'auto' ? deviceColours[i] : choice === 'dark' ? '#0E1014' : '#FFFFFF'; });
+    for (const b of group.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.themeChoice === choice));
+  };
+  group.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) pick(b.dataset.themeChoice);
+  });
+  group.hidden = false;
+})();
