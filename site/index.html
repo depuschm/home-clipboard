@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Home Clipboard: share text and files between your devices, at home</title>
+<meta name="description" content="A private, offline clipboard for your home network. Share text, pictures and files between your phone and computers, with one-tap copy and download. Never touches the internet.">
+<meta property="og:title" content="Home Clipboard">
+<meta property="og:description" content="Share text, pictures and files between your phone and computers at home. One-tap copy. Never touches the internet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://depuschm.github.io/home-clipboard/">
+<meta property="og:image" content="https://depuschm.github.io/home-clipboard/desktop.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2M12 11v6M9 14l3-3 3 3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-attach" viewBox="0 0 24 24"><path d="M21 11.5 12.5 20a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8 8a5 5 0 0 0-1 0 4 4 0 0 0 0 9h10M19.5 15.5A3.5 3.5 0 0 0 17 9h-.5a6 6 0 0 0-6-4"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="logo"><svg class="ic"><use href="#i-clip"/></svg></span>Home Clipboard</a>
+    <nav aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#download">Download</a>
+      <a class="gh" href="https://github.com/depuschm/home-clipboard"><svg class="ic"><use href="#i-github"/></svg><span>GitHub</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="badge"><svg class="ic sm"><use href="#i-lock"/></svg>Home network only<span class="wide"> · nothing leaves your Wi-Fi</span></p>
+    <h1>Copy on one device.<br>Paste on another.</h1>
+    <p class="lead">Home Clipboard is a private place to pass text, pictures and files between your phone and
+      computers. It runs on a computer in your house, only your own devices can reach it, and it never
+      touches the internet.</p>
+    <div class="cta">
+      <a class="btn primary" id="hero-download" href="#download"><svg class="ic"><use href="#i-download"/></svg><span>Download</span></a>
+      <a class="btn" href="https://github.com/depuschm/home-clipboard"><svg class="ic"><use href="#i-github"/></svg>View on GitHub</a>
+    </div>
+    <p class="small" id="hero-note">Free download for Windows, Mac, Linux and Raspberry Pi. No account, no cloud, and no app to install on your phone.</p>
+  </div>
+  <div class="demo">
+    <a href="demo.gif" title="Open the animation full size"><img src="demo.gif" width="1410" height="796"
+         alt="A message typed on the phone appears on the desktop, which copies it. A picture dropped on the desktop appears on the phone, which copies it."></a>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <div class="wrap">
+    <h2>Everything you pass between your own devices</h2>
+    <p class="section-lead">That link on your phone, the photo for your computer, the code from your laptop.
+      Send it once and copy it wherever you need it.</p>
+    <div class="grid">
+      <article class="feature">
+        <span class="feature-ic"><svg class="ic"><use href="#i-send"/></svg></span>
+        <h3>Shows up instantly</h3>
+        <p>Send a message or a file and it appears on your other devices right away, with no refreshing.</p>
+      </article>
+      <article class="feature">
+        <span class="feature-ic"><svg class="ic"><use href="#i-copy"/></svg></span>
+        <h3>One tap to copy</h3>
+        <p>Every item has a Copy button for the text, the picture itself, or a text file's contents. No downloading
+          needed, though Download is always there too.</p>
+      </article>
+      <article class="feature">
+        <span class="feature-ic"><svg class="ic"><use href="#i-paste"/></svg></span>
+        <h3>Paste &amp; send</h3>
+        <p>Copied something on your phone? One tap shares whatever is on its clipboard, text or picture.</p>
+      </article>
+      <article class="feature">
+        <span class="feature-ic"><svg class="ic"><use href="#i-attach"/></svg></span>
+        <h3>Drop, attach or paste files</h3>
+        <p>Drag files onto the page, attach them from your phone's photos, or press Ctrl+V on a screenshot.</p>
+      </article>
+      <article class="feature">
+        <span class="feature-ic"><svg class="ic"><use href="#i-phone"/></svg></span>
+        <h3>Nothing to install on your phone</h3>
+        <p>Your devices just open a page in the browser. Scan the QR code to get there, and add it to your home screen if you like.</p>
+      </article>
+      <article class="feature">
+        <span class="feature-ic"><svg class="ic"><use href="#i-box"/></svg></span>
+        <h3>One small program</h3>
+        <p>A single file for Windows, Mac, Linux or Raspberry Pi. No account, no database and no setup.</p>
+      </article>
+    </div>
+
+    <div class="copy-table">
+      <h3>What Copy does</h3>
+      <table>
+        <thead><tr><th>Item</th><th>Copy puts this on your clipboard</th></tr></thead>
+        <tbody>
+          <tr><td>Text, links, code</td><td>The text</td></tr>
+          <tr><td>Pictures</td><td>The picture itself</td></tr>
+          <tr><td>Text files (.txt, .md, .json, …)</td><td>The file's contents</td></tr>
+          <tr><td>PDFs, zips, videos, other files</td><td>A home-network link to the file. Browsers can't put these on the clipboard.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="section alt">
+  <div class="wrap">
+    <h2>Up and running in a few minutes</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-ic"><svg class="ic"><use href="#i-desktop"/></svg></span>
+        <h3>Run it on a computer at home</h3>
+        <p>Ideally one that's always on: a desktop, a Mac mini, a NAS or a Raspberry Pi. It shows its address and a PIN.</p>
+      </li>
+      <li>
+        <span class="step-ic"><svg class="ic"><use href="#i-phone"/></svg></span>
+        <h3>Open it on your devices</h3>
+        <p>Scan the QR code with your phone and type the PIN once. Each device stays signed in.</p>
+      </li>
+      <li>
+        <span class="step-ic"><svg class="ic"><use href="#i-copy"/></svg></span>
+        <h3>Share and copy</h3>
+        <p>Type, paste or drop something on one device. Copy it on the other.</p>
+      </li>
+    </ol>
+    <p class="note">The first time, your browser warns that the connection isn't private. That's expected:
+      Home Clipboard makes its own certificate so your connection is encrypted without the internet.
+      Continue past the warning, or install the certificate once (the app shows how) and it won't appear again.</p>
+  </div>
+</section>
+
+<section id="privacy" class="section">
+  <div class="wrap">
+    <h2>It stays in your house</h2>
+    <p class="section-lead">Your messages and files go from your phone to your computer and nowhere else.</p>
+    <div class="grid two">
+      <article class="point">
+        <svg class="ic"><use href="#i-wifi"/></svg>
+        <div><h3>Home network only</h3>
+          <p>It only answers devices with home-network addresses and refuses everything else, including
+            tricks that try to reach it through a website.</p></div>
+      </article>
+      <article class="point">
+        <svg class="ic"><use href="#i-cloud-off"/></svg>
+        <div><h3>Never touches the internet</h3>
+          <p>No account, no cloud and no tracking. Everything the app needs is inside the program, and the page
+            blocks any connection to the outside.</p></div>
+      </article>
+      <article class="point">
+        <svg class="ic"><use href="#i-lock"/></svg>
+        <div><h3>Encrypted and protected by a PIN</h3>
+          <p>Everything travels over HTTPS, so other devices on your Wi-Fi can't read along. New devices need
+            your PIN, and wrong guesses are slowed down.</p></div>
+      </article>
+      <article class="point">
+        <svg class="ic"><use href="#i-folder"/></svg>
+        <div><h3>Your data, in one folder</h3>
+          <p>Messages and files live in a single folder on your computer. Copy it to back up, and have old
+            items deleted after a day, a week, a month, or never.</p></div>
+      </article>
+    </div>
+    <p class="note">This website is the only part of Home Clipboard on the internet. The app never contacts it,
+      and this page has no cookies or trackers.</p>
+  </div>
+</section>
+
+<section id="download" class="section alt">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="section-lead">Download it on the computer that will run it. Your phones and other computers only need a browser.</p>
+    <div class="downloads">
+      <div class="dl-group" data-os="windows">
+        <h3>Windows</h3>
+        <a class="dl" href="https://github.com/depuschm/home-clipboard/releases/latest/download/home-clipboard-windows-x64.exe"><svg class="ic"><use href="#i-download"/></svg><span>Windows<small>Most PCs</small></span></a>
+        <a class="dl" href="https://github.com/depuschm/home-clipboard/releases/latest/download/home-clipboard-windows-arm64.exe"><svg class="ic"><use href="#i-download"/></svg><span>Windows on ARM<small>Snapdragon PCs</small></span></a>
+        <p class="how">Double-click it. If SmartScreen appears, choose <em>More info › Run anyway</em>, and allow it on
+          <strong>private networks</strong> when the firewall asks.</p>
+      </div>
+      <div class="dl-group" data-os="mac">
+        <h3>Mac</h3>
+        <a class="dl" href="https://github.com/depuschm/home-clipboard/releases/latest/download/home-clipboard-mac-apple-silicon"><svg class="ic"><use href="#i-download"/></svg><span>Apple chip<small>M1 and later</small></span></a>
+        <a class="dl" href="https://github.com/depuschm/home-clipboard/releases/latest/download/home-clipboard-mac-intel"><svg class="ic"><use href="#i-download"/></svg><span>Intel chip<small>Older Macs</small></span></a>
+        <p class="how">Not sure which? Apple menu › <em>About This Mac</em> shows the chip. To start it, run
+          <code>chmod +x home-clipboard-mac-*</code> in Terminal, then the file. If macOS blocks it, click
+          <em>Open Anyway</em> in <em>System Settings › Privacy &amp; Security</em>.</p>
+      </div>
+      <div class="dl-group" data-os="linux">
+        <h3>Linux and Raspberry Pi</h3>
+        <a class="dl" href="https://github.com/depuschm/home-clipboard/releases/latest/download/home-clipboard-linux-x64"><svg class="ic"><use href="#i-download"/></svg><span>Linux PC or NAS<small>x86-64</small></span></a>
+        <a class="dl" href="https://github.com/depuschm/home-clipboard/releases/latest/download/home-clipboard-linux-arm64"><svg class="ic"><use href="#i-download"/></svg><span>Raspberry Pi 4 or 5<small>64-bit system, ARM64</small></span></a>
+        <a class="dl" href="https://github.com/depuschm/home-clipboard/releases/latest/download/home-clipboard-linux-armv7"><svg class="ic"><use href="#i-download"/></svg><span>Older Raspberry Pi<small>32-bit system</small></span></a>
+        <p class="how">Run <code>chmod +x home-clipboard-linux-*</code>, then the file.</p>
+      </div>
+    </div>
+    <p class="note">All versions and release notes are on the <a href="https://github.com/depuschm/home-clipboard/releases">releases page</a>.
+      Tips for keeping it running, backups and options are in the
+      <a href="https://github.com/depuschm/home-clipboard#readme">full instructions</a>.</p>
+  </div>
+</section>
+
+<section id="faq" class="section">
+  <div class="wrap narrow">
+    <h2>Questions</h2>
+    <details>
+      <summary>Can I use it when I'm away from home?</summary>
+      <p>No, and that's on purpose. It only answers devices on your home network, so nobody outside can reach it.
+        Don't set up port forwarding for it on your router: it refuses outside connections anyway.</p>
+    </details>
+    <details>
+      <summary>Which computer should run it?</summary>
+      <p>Any computer that's on when you need it: a desktop that stays on, a Mac mini, a NAS or a Raspberry Pi.
+        Give it a fixed address in your router's settings (often called <em>DHCP reservation</em>) so the link
+        keeps working after a restart.</p>
+    </details>
+    <details>
+      <summary>Do my phones need an app?</summary>
+      <p>No. They open the page in the browser. On an iPhone or Android phone, <em>Add to Home Screen</em> makes it open like an app.</p>
+    </details>
+    <details>
+      <summary>Why does my browser warn me the first time?</summary>
+      <p>Encryption normally relies on a certificate from a company on the internet. Home Clipboard makes its own
+        instead, which browsers don't know yet. It's limited to home-network addresses, so it can't be misused for
+        real websites. Install it once on each device (the app has step-by-step help) and the warning goes away.</p>
+    </details>
+    <details>
+      <summary>What if I forget the PIN?</summary>
+      <p>Start the program again with <code>-reset-pin</code> and it prints a new one. Devices that are already
+        signed in stay signed in.</p>
+    </details>
+    <details>
+      <summary>How big can files be?</summary>
+      <p>Up to 4 GB each by default, and you can change the limit. Files never leave your home network, so large ones move at Wi-Fi speed.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="brand small-brand"><span class="logo"><svg class="ic"><use href="#i-clip"/></svg></span>Home Clipboard</span>
+    <a href="https://github.com/depuschm/home-clipboard">GitHub</a>
+    <span class="muted">No cookies or trackers on this page.</span>
+  </div>
+</footer>
+
+</body>
+</html>

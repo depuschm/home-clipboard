@@ -1,0 +1,62 @@
+name: Website
+
+# Publishes the site in site/ to GitHub Pages, with the demo GIF, screenshots and icon from the repo.
+# Turn Pages on once: Settings > Pages > Build and deployment > Source: GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "docs/demo.gif"
+      - "docs/desktop.png"
+      - "docs/phone.png"
+      - "web/static/icon.svg"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      on: ${{ steps.pages.outputs.on }}
+    steps:
+      - id: pages
+        env:
+          HAS_PAGES: ${{ github.event.repository.has_pages }}
+        run: |
+          if [ "$HAS_PAGES" = "true" ]; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "on=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages is off, so nothing was published. Turn it on in Settings > Pages > Source: GitHub Actions, then run this workflow again."
+          fi
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.on == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Put the site together
+        run: |
+          mkdir _site
+          cp site/index.html site/style.css site/site.js _site/
+          cp docs/demo.gif docs/desktop.png docs/phone.png web/static/icon.svg _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5

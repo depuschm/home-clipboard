@@ -133,3 +133,5 @@ Pushing a tag such as `v0.1.0` builds every platform and publishes a release (se
 
 After changing how the app looks, remake the demo GIF at the top with `tools/demo/make-demo.sh`
 (see [tools/demo](tools/demo/README.md)).
+
+The project website lives in `site/` and is published to GitHub Pages by `.github/workflows/pages.yml`.
