@@ -42,7 +42,7 @@ It runs on a computer in your house and is reachable **only from your home netwo
    | Mac with Apple chip (M1 and later) | `home-clipboard-mac-apple-silicon` |
    | Mac with Intel chip | `home-clipboard-mac-intel` |
    | Raspberry Pi 4/5 (64-bit OS), Linux arm64 | `home-clipboard-linux-arm64` |
-   | Older Raspberry Pi (32-bit OS) | `home-clipboard-linux-armv7` |
+   | Raspberry Pi with a 32-bit OS, including Pi Zero and Pi 1 | `home-clipboard-linux-arm` |
    | Linux PC or NAS | `home-clipboard-linux-x64` |
 
 2. **Run it.**

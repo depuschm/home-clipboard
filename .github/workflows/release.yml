@@ -36,7 +36,7 @@ jobs:
           build darwin  amd64 "" home-clipboard-mac-intel
           build linux   amd64 "" home-clipboard-linux-x64
           build linux   arm64 "" home-clipboard-linux-arm64
-          build linux   arm   7  home-clipboard-linux-armv7
+          build linux   arm   6  home-clipboard-linux-arm    # ARMv6 also runs on Pi Zero and Pi 1
       - name: Publish the release
         if: startsWith(github.ref, 'refs/tags/')
         env:
