@@ -24,6 +24,7 @@ It runs on a computer in your house and is reachable **only from your home netwo
 - Every item also has **Download** (and **Open** where the browser can show it).
 - Filters, search, delete, automatic clean-up after 24 hours / 7 days / 30 days, or never.
 - A QR code to open the page on your phone, and a list of signed-in devices you can sign out.
+- Light and dark mode: it follows each device's setting, or pick Light or Dark in Settings.
 
 <p>
   <img src="docs/desktop.png" alt="Home Clipboard on a desktop" width="640">

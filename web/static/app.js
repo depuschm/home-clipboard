@@ -585,6 +585,19 @@ $('#rename-2').addEventListener('click', rename);
 
 $('#search').addEventListener('input', (e) => { query = e.target.value.trim(); renderFeed(); });
 
+// Light or dark, per device (theme.js applies and saves it).
+function renderTheme() {
+  const choice = window.homeClipboardTheme?.get() ?? 'auto';
+  for (const b of document.querySelectorAll('[data-theme-choice]')) {
+    b.setAttribute('aria-pressed', String(b.dataset.themeChoice === choice));
+  }
+}
+for (const b of document.querySelectorAll('[data-theme-choice]')) {
+  b.addEventListener('click', () => { window.homeClipboardTheme?.set(b.dataset.themeChoice); renderTheme(); });
+}
+addEventListener('storage', renderTheme);
+renderTheme();
+
 $('#keep').addEventListener('change', async (e) => {
   try { await api('PUT', '/api/settings', { keep: e.target.value }); refresh(); } catch (err) { toast(err.message); }
 });
