@@ -135,3 +135,7 @@ After changing how the app looks, remake the demo GIF at the top with `tools/dem
 (see [tools/demo](tools/demo/README.md)).
 
 The project website lives in `site/` and is published to GitHub Pages by `.github/workflows/pages.yml`.
+
+## License
+
+[MIT](LICENSE): free to use, change and share, including in other projects. Keep the copyright notice.
