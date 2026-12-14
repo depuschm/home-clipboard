@@ -129,7 +129,8 @@ go build -o home-clipboard .
 go test ./...
 ```
 
-Pushing a tag such as `v0.1.0` builds every platform and publishes a release (see `.github/workflows/release.yml`).
+To release, publish a release on GitHub with a new tag such as `v0.1.0` (or push the tag). The release workflow
+builds every platform and adds the downloads to it within a few minutes (see `.github/workflows/release.yml`).
 
 After changing how the app looks, remake the demo GIF at the top with `tools/demo/make-demo.sh`
 (see [tools/demo](tools/demo/README.md)).
