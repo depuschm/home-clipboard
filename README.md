@@ -68,7 +68,12 @@ On a phone, open the page in the browser and use *Add to Home Screen* so it open
 
 - **Keep the address from changing:** in your router's settings, give the computer a fixed IP
   (often called *DHCP reservation* or *static lease*). Otherwise the address can change after a restart.
-- **Forgot the PIN?** Stop the program and start it again with `-reset-pin`. It prints a new one.
+- **Forgot the PIN?** Close the program and start it again with `-reset-pin`. It prints a new PIN.
+  Your messages, files and signed-in devices stay.
+  - *Windows:* open the folder with the `.exe`, click the address bar, type `cmd` and press Enter.
+    Then run `home-clipboard-windows-x64.exe -reset-pin`.
+  - *Mac / Linux:* in Terminal, in the program's folder, run it with `-reset-pin`,
+    for example `./home-clipboard-mac-apple-silicon -reset-pin`.
 - **Back up or move it:** copy the `home-clipboard-data` folder. It holds messages, files, settings and the certificate.
 - **Don't** set up port forwarding for it on your router. It refuses outside connections anyway.
 
